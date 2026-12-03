@@ -20,6 +20,7 @@
   } catch (e) { console.error('Firebase gagal diinisialisasi:', e); }
 
   const room = { code: null, uid: null, ref: null, offs: [], players: null, evReady: false, busy: false };
+  window.pdRoom = room; // dipakai voice.js
   const TS = () => firebase.database.ServerValue.TIMESTAMP;
   const clean = (s, n = 200) => String(s == null ? '' : s).replace(/[<>]/g, '').slice(0, n);
   const inTogether = () => state.gameMode === 'together' && !!room.ref;
