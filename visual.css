@@ -4,6 +4,7 @@
 #decrypt-modal, #visual-modal, #exit-modal, #win-modal, #map-modal {
   overflow-y: auto;
   align-items: flex-start !important;
+  justify-content: flex-start !important;   /* bagian atas tidak boleh terpotong */
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
@@ -11,7 +12,8 @@
 #witness-modal > div, #evidence-detail-modal > div, #duel-modal > div,
 #flashcard-modal > div, #tutorial-modal > div, #decrypt-modal > div,
 #visual-modal > div, #exit-modal > div, #win-modal > div, #map-modal > div {
-  margin: auto;   /* tetap di tengah jika muat, mulai dari atas jika tinggi */
+  margin: auto;      /* tetap di tengah jika muat, mulai dari atas jika tinggi */
+  flex-shrink: 0;    /* jangan dipipihkan, supaya isinya bisa digulir */
 }
 
 /* Gembok bypass disembunyikan di layar pendek agar tidak menambah tinggi */
