@@ -18,3 +18,20 @@
 
 /* Gembok bypass disembunyikan di layar pendek agar tidak menambah tinggi */
 @media (max-height: 760px) { #bypass-lock { display: none; } }
+
+/* Papan bukti: gabus berbingkai kayu */
+#evidence-modal .carbon-grid {
+  background: #8a623c url("papan-bukti.jpg") center / cover;
+  border: 12px solid #4a2f1b;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.6);
+}
+/* Tulisan "belum ada bukti" tetap terbaca di atas papan */
+#evidence-grid > div.col-span-2 {
+  background: rgba(10, 12, 16, 0.8);
+  border-color: #d6b58a;
+  color: #f1e4d0;
+}
+@media (max-width: 640px) {
+  #evidence-modal .carbon-grid { padding: 16px; border-width: 8px; }
+  #evidence-grid { gap: 16px; }
+}
