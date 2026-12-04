@@ -1019,6 +1019,7 @@
                 </h3>
             </div>
             <div class="p-6 flex flex-col items-center">
+                <img src="bypass.png" alt="" style="width:100%;max-width:260px;border-radius:8px;margin-bottom:12px">
                 <!-- Word Search Phase 1 -->
                 <div id="word-search-section" class="bg-black/80 border border-teal-700 p-4 rounded w-full mb-4 shadow-inner">
                     <div class="text-[10px] text-teal-400 font-mono-cyber mb-2">TAHAP 1: CARI KATA KUNCI PRAGMATIK</div>
@@ -1063,7 +1064,7 @@
                 
                 <div class="relative w-full aspect-video bg-[#1a1c23] border-2 border-slate-700 rounded-lg overflow-hidden cursor-crosshair shadow-[0_0_20px_rgba(20,184,166,0.1)] group">
                     <!-- Placeholder Background for Room/Scene -->
-                    <div class="w-full h-full bg-[url('https://placehold.co/800x450/1a1c23/444?text=Rekaman+CCTV+Ruangan+Kosong')] bg-cover opacity-70 transition-all group-hover:scale-105 duration-700"></div>
+                    <div class="w-full h-full bg-[url('cctv-ruangan.jpg')] bg-cover opacity-70 transition-all group-hover:scale-105 duration-700"></div>
                     
                     <!-- Random Noise/Scanline on top to make it look like a security cam -->
                     <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] pointer-events-none opacity-50"></div>
@@ -2135,13 +2136,15 @@
             // Gambar Kartu Bukti ala Polaroid berkesinambungan
             board.innerHTML = state.evidence.map((e, index) => {
                 const rot = (index % 2 === 0 ? '-' : '') + (Math.floor(Math.random() * 3) + 1);
-                const placeholderUrl = `https://placehold.co/150x80/12161f/00f0ff?text=BUKTI+0${index+1}`;
+                const jenis = /Hedging/.test(e.type) ? 'hedging' : /Tipuan/.test(e.type) ? 'tipuan' : /Kesaksian/.test(e.type) ? 'saksi'
+                    : /Digital/.test(e.type) ? 'digital' : /Fisik/.test(e.type) ? 'fisik' : 'suara';
+                const placeholderUrl = `bukti-${jenis}.png`;
 
                 return `
                 <div onclick="showEvidenceDetail(${index})" class="bg-[#e2e8f0] p-3 pb-8 rounded shadow-[0_10px_30px_rgba(0,0,0,0.9)] transform rotate-${rot} hover:scale-105 hover:z-50 transition-all cursor-pointer group relative" id="evidence-card-${index}">
                     <!-- Foto Berkesinambungan -->
                     <div class="w-full h-20 bg-[#0B0E14] mb-2 border border-slate-800 rounded flex items-center justify-center overflow-hidden relative">
-                        <img src="${placeholderUrl}" alt="Evidence" class="w-full opacity-80 mix-blend-screen grayscale group-hover:grayscale-0 transition-all">
+                        <img src="${placeholderUrl}" alt="Evidence" class="w-full">
                         <div class="absolute inset-0 bg-cyan-900/20 group-hover:bg-cyan-900/0 transition-colors"></div>
                     </div>
 
