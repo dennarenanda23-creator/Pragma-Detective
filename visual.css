@@ -1,0 +1,18 @@
+/* Modal bisa di-scroll di layar pendek (HP) */
+#profile-modal-screen, #mode-selection-screen, #room-modal, #witness-modal,
+#evidence-detail-modal, #duel-modal, #flashcard-modal, #tutorial-modal,
+#decrypt-modal, #visual-modal, #exit-modal, #win-modal, #map-modal {
+  overflow-y: auto;
+  align-items: flex-start !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#profile-modal-screen > div, #mode-selection-screen > div, #room-modal > div,
+#witness-modal > div, #evidence-detail-modal > div, #duel-modal > div,
+#flashcard-modal > div, #tutorial-modal > div, #decrypt-modal > div,
+#visual-modal > div, #exit-modal > div, #win-modal > div, #map-modal > div {
+  margin: auto;   /* tetap di tengah jika muat, mulai dari atas jika tinggi */
+}
+
+/* Gembok bypass disembunyikan di layar pendek agar tidak menambah tinggi */
+@media (max-height: 760px) { #bypass-lock { display: none; } }
