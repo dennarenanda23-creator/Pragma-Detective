@@ -35,3 +35,12 @@
   #evidence-modal .carbon-grid { padding: 16px; border-width: 8px; }
   #evidence-grid { gap: 16px; }
 }
+
+/* Background menu utama */
+#main-menu-screen {
+  background: #05070d url("bg-menu.jpg") center bottom / cover;
+}
+/* Background isi Jurnal Materi */
+#jurnal-modal > div > div.overflow-y-auto {
+  background: #0b1020 url("bg-jurnal.jpg") center / cover;
+}
